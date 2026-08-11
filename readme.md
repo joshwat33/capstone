@@ -1,0 +1,1 @@
+This is the initial project made for team 3.
