@@ -1,0 +1,260 @@
+.fd-wrapper { display: flex; flex-direction: column; height: 100%; background: #fff; }
+
+.fd-columns {
+  display: grid;
+  grid-template-columns: 240px 1fr 280px;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+.fd-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #dbe4f0;
+}
+
+.fd-col:last-child { border-right: none; }
+
+.fd-col-heading {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #1a2744;
+  text-transform: uppercase;
+  padding: 16px 20px 12px;
+  margin: 0;
+  background: #eef2fb;
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.fd-palette { display: flex; flex-direction: column; padding: 12px 0; }
+
+.fd-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  color: #1a2744;
+  cursor: grab;
+  user-select: none;
+  border-bottom: 1px solid #f0f4f8;
+  transition: background 0.15s;
+}
+
+.fd-palette-item:hover { background: #f0f4ff; }
+.fd-drag-handle { color: #9ca3af; font-size: 15px; }
+
+.fd-type-section   { border-left: 3px solid #2563eb; }
+.fd-type-field     { border-left: 3px solid #7c3aed; }
+.fd-type-condition { border-left: 3px solid #f59e0b; }
+.fd-type-action    { border-left: 3px solid #22c55e; }
+
+.fd-canvas {
+  flex: 1;
+  padding: 20px;
+  min-height: 300px;
+}
+
+.fd-canvas-dragover {
+  background: #eff6ff;
+  border: 2px dashed #2563eb;
+}
+
+.fd-canvas-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  color: #2563eb;
+  border: 2px dashed #93c5fd;
+  border-radius: 4px;
+}
+
+.fd-canvas-items { display: flex; flex-direction: column; gap: 8px; }
+
+.fd-canvas-hint {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #2563eb;
+  text-align: center;
+  padding: 8px;
+  border: 1px dashed #93c5fd;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.fd-canvas-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.fd-canvas-item:hover { background: #f0f4ff; }
+.fd-canvas-item-selected { border-color: #2563eb !important; background: #eff6ff !important; }
+
+.fd-canvas-section   { background: #eff6ff; color: #1e40af; border-left: 3px solid #2563eb; }
+.fd-canvas-field     { background: #f5f3ff; color: #5b21b6; border-left: 3px solid #7c3aed; }
+.fd-canvas-condition { background: #fffbeb; color: #92400e; border-left: 3px solid #f59e0b; }
+.fd-canvas-action    { background: #f0fdf4; color: #14532d; border-left: 3px solid #22c55e; }
+
+.fd-remove-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.fd-remove-btn:hover { color: #ef4444; }
+
+.fd-properties { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.fd-properties-empty { color: #9ca3af; }
+.fd-properties-empty p { font-family: 'Courier New', Courier, monospace; font-size: 12px; color: #9ca3af; margin: 0; }
+
+.fd-prop-group { display: flex; flex-direction: column; gap: 4px; }
+
+.fd-prop-label {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6b7280;
+}
+
+.fd-prop-value { font-family: 'Courier New', Courier, monospace; font-size: 13px; color: #1a2744; margin: 0; }
+
+.fd-prop-input, .fd-prop-select {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid #d1d9e6;
+  border-radius: 4px;
+  background: #f7f9fc;
+  color: #333;
+}
+
+.fd-prop-input:focus { outline: none; border-color: #2563eb; }
+
+.fd-config-tag { font-family: 'Courier New', Courier, monospace; font-size: 12px; color: #9ca3af; margin: 0; }
+
+.fd-actions {
+  padding: 16px 20px;
+  border-top: 1px solid #dbe4f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fd-btn-add {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 32px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.fd-btn-add:hover { background: #1d4ed8; }
+
+/* Form Designer top bar */
+.fd-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: #eef2fb;
+  border-bottom: 1px solid #dbe4f0;
+  flex-wrap: wrap;
+}
+
+.fd-topbar-label {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a2744;
+}
+
+.fd-topbar-loading {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.fd-schema-select {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #d1d9e6;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  min-width: 260px;
+}
+
+.fd-btn-new, .fd-btn-save, .fd-btn-publish, .fd-btn-cancel {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1.5px solid;
+}
+
+.fd-btn-new     { background: transparent; border-color: #2563eb; color: #2563eb; }
+.fd-btn-save    { background: #2563eb;     border-color: #2563eb; color: #fff; }
+.fd-btn-publish { background: #7c3aed;     border-color: #7c3aed; color: #fff; }
+.fd-btn-cancel  { background: transparent; border-color: #9ca3af; color: #6b7280; }
+
+.fd-btn-new:hover    { background: #eff6ff; }
+.fd-btn-save:hover   { background: #1d4ed8; }
+.fd-btn-publish:hover { background: #6d28d9; }
+
+.fd-status-badge {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #16a34a;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: #dcfce7;
+  border-radius: 12px;
+  border: 1px solid #86efac;
+}
+
+.fd-new-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #f7f9fc;
+  border-bottom: 1px solid #dbe4f0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fd-api-error {
+  padding: 8px 20px;
+  background: #fef2f2;
+  border-bottom: 1px solid #fecaca;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #dc2626;
+}
